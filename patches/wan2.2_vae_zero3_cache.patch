@@ -1,0 +1,68 @@
+--- a/wan/modules/vae2_2.py
++++ b/wan/modules/vae2_2.py
+@@ -12,6 +12,30 @@
+ ]
+ 
+ CACHE_T = 2
++
++
++class _FeatureCache:
++    """Keep cache identity when ZeRO hooks rebuild tensor-containing lists."""
++
++    def __init__(self, size):
++        self._values = [None] * size
++
++    def __len__(self):
++        return len(self._values)
++
++    def __iter__(self):
++        return iter(self._values)
++
++    def __getitem__(self, index):
++        return self._values[index]
++
++    def __setitem__(self, index, value):
++        self._values[index] = value
++
++
++def _new_cache_index():
++    # DeepSpeed traverses dictionaries in place, preserving this shared cursor.
++    return {0: 0}
+ 
+ 
+ class CausalConv3d(nn.Conv3d):
+@@ -786,7 +810,7 @@
+         t = x.shape[2]
+         iter_ = 1 + (t - 1) // 4
+         for i in range(iter_):
+-            self._enc_conv_idx = [0]
++            self._enc_conv_idx = _new_cache_index()
+             if i == 0:
+                 out = self.encoder(
+                     x[:, :, :1, :, :],
+@@ -819,7 +843,7 @@
+         iter_ = z.shape[2]
+         x = self.conv2(z)
+         for i in range(iter_):
+-            self._conv_idx = [0]
++            self._conv_idx = _new_cache_index()
+             if i == 0:
+                 out = self.decoder(
+                     x[:, :, i:i + 1, :, :],
+@@ -852,12 +876,12 @@
+ 
+     def clear_cache(self):
+         self._conv_num = count_conv3d(self.decoder)
+-        self._conv_idx = [0]
+-        self._feat_map = [None] * self._conv_num
++        self._conv_idx = _new_cache_index()
++        self._feat_map = _FeatureCache(self._conv_num)
+         # cache encode
+         self._enc_conv_num = count_conv3d(self.encoder)
+-        self._enc_conv_idx = [0]
+-        self._enc_feat_map = [None] * self._enc_conv_num
++        self._enc_conv_idx = _new_cache_index()
++        self._enc_feat_map = _FeatureCache(self._enc_conv_num)
+ 
+ 
+ def _video_vae(pretrained_path=None, z_dim=16, dim=160, device="cpu", **kwargs):

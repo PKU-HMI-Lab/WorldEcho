@@ -1,0 +1,95 @@
+run_id: worldsync_sim_ie_afe_rot6d20_a32_v32_bs2_gas1
+run_root_dir: /path/to/outputs/worldsync_train
+seed: 45
+trackers: [jsonl, wandb]
+wandb_entity: null
+wandb_project: WorldSync
+
+framework:
+  name: WanWorld
+  load_pretrained_weights: true
+  wan_checkpoint: /path/to/checkpoints/Wan2.2-TI2V-5B
+  wan_backbone_init: official
+  wan_robot_checkpoint: /path/to/checkpoints/Wan2.2-5B-Robot/checkpoint.safetensors
+  use_intervention_effect: true
+  intervention_effect_weight: 0.1
+  use_action_forcing_expert: true
+  action_forcing_loss_weight: 0.02
+  action_forcing_num_layers: 8
+  action_forcing_learnable_query: true
+  action_forcing_learnable_query_shared: false
+  action_forcing_token_timestep: false
+  action_forcing_tap_band: "8,22"
+  action_forcing_read_scope: slot
+  action_forcing_target_mode: disp
+  action_forcing_target_stats_path: /path/to/afe_target_stats.json
+
+  action_dim: 20
+  action_chunk_size: 32
+  action_model:
+    action_dim: 20
+    state_dim: 20
+    action_horizon: 32
+    past_action_window_size: 0
+    future_action_window_size: 31
+
+  num_inference_timesteps: 20
+
+datasets:
+  vla_data:
+    dataset_py: wanworld_intervention_datasets
+    lerobot_version: v3.0
+    backend: lerobot_rot6d
+    action_space: rot6d
+    action_dim: 20
+    state_dim: 20
+    lerobot_robot_type: actionfollowing_delta_ee_rot6d32
+    data_root_dir: /path/to/datasets/clean_lerobot
+    clean_data_root_dir: /path/to/datasets/clean_lerobot
+    enhanced_data_root_dir: /path/to/datasets/enhanced_lerobot
+    data_mix: robotwin
+    per_device_batch_size: 2
+    video_backend: decord
+    wanworld_sparse_future_image_read: false
+    include_image_future: true
+    include_future_state: true
+    num_future_frames: 32
+    image_size: 224
+    n_action_steps: 32
+    n_future_steps: 32
+    views: [cam_high, cam_left_wrist, cam_right_wrist]
+    intervention_pair_manifest: /path/to/intervention_pairs.jsonl
+    intervention_pair_fraction: 0.25
+    intervention_allow_observable_context_only: true
+    intervention_min_runtime_action_rms: 1.0e-6
+    num_workers: 4
+    persistent_workers: true
+    prefetch_factor: 2
+
+trainer:
+  max_train_steps: 40000
+  num_warmup_steps: 500
+  save_interval: 5000
+  eval_interval: 500
+
+  learning_rate:
+    base: 1.0e-05
+  lr_scheduler_type: cosine_with_min_lr
+  scheduler_specific_kwargs:
+    min_lr: 5.0e-07
+
+  freeze_modules: ''
+  logging_frequency: 10
+  gradient_clipping: 1.0
+  gradient_accumulation_steps: 1
+
+  optimizer:
+    name: AdamW
+    betas: [0.9, 0.95]
+    eps: 1.0e-08
+    weight_decay: 1.0e-08
+
+  is_resume: false
+  resume_step: null
+  save_format: safetensors
+  skip_final_save: false
