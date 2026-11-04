@@ -1,0 +1,78 @@
+visual_gate:
+  enabled: true
+  short_circuit: false
+  image_quality:
+    enabled: true
+    model_path: ${resources.musiq_checkpoint}
+    threshold: 0.33
+    device: cuda
+  motion_smoothness:
+    enabled: true
+    model_path: ${resources.vfimamba_checkpoint}
+    vfimamba_source_dir: ${resources.vfimamba_source}
+    threshold: 0.45
+    static_diff_threshold: 1.0
+    device: cuda
+  eef_visibility:
+    enabled: true
+    method: text_detect_union
+    mask_cache_dir: ${resources.eef_mask_cache}
+    presence_logit_threshold: 8.0
+    minimum_qualifying_frames: 16
+    union_detect_stride: 2
+    threshold: 0.5
+    sam3_model_dir: ${resources.sam3_model_dir}
+    sam3_checkpoint_path: ${resources.sam3_checkpoint}
+    sam3_bpe_path: ${resources.sam3_bpe}
+    sam3_source_dir: ${resources.sam3_source}
+    sam3_device: cuda
+    sam3_confidence_threshold: 0.3
+    sam3_prompts:
+    - end effector
+    - gripper
+    sam3_resize_width: 640
+    sam3_resize_height: 480
+    sam3_nms_iou_threshold: 0.3
+  arm_integrity:
+    enabled: true
+    model_path: ${resources.arm_integrity_model}
+    device: cuda
+    torch_dtype: auto
+    device_map: null
+    num_frames: 8
+    max_new_tokens: 128
+trajectory_alignment:
+  extraction:
+    extractor_root: ${resources.anypos_source}
+    checkpoint_path: ${resources.anypos_checkpoint}
+    device: cuda
+    mixed_precision: bf16
+    batch_size: 16
+    max_frames: null
+    model_name: null
+    dinov2_name: ${resources.dinov2_model}
+    use_transform: false
+    hf_home: ${resources.huggingface_cache}
+    hf_offline: true
+  metric:
+    distance: pose_two_arm_mean_dtw
+    max_missing_ratio: 0.9
+    epsilon: 1.0e-06
+    position_weight: 1.0
+    rotation_weight_m_per_rad: 0.05
+  save_artifacts_dir: null
+resources:
+  musiq_checkpoint: ../pretrained/MUSIQ-SPAQ/musiq_spaq_ckpt-358bb6af.pth
+  vfimamba_checkpoint: ../pretrained/VFIMamba/ckpt/VFIMamba.pkl
+  vfimamba_source: ../third_party/VFIMamba
+  eef_mask_cache: ../pretrained/WorldSync/examples/masks
+  sam3_model_dir: ../pretrained/SAM3
+  sam3_checkpoint: ../pretrained/SAM3/sam3.pt
+  sam3_bpe: ../third_party/sam3/sam3/assets/bpe_simple_vocab_16e6.txt.gz
+  sam3_source: ../third_party/sam3
+  arm_integrity_model: ../pretrained/Qwen3-VL-8B-Instruct
+  anypos_source: builtin:anypos
+  anypos_checkpoint: ../pretrained/WorldSync/checkpoints/anypos/final.pt
+  dinov2_model: ../pretrained/DINOv2-with-registers-base
+  huggingface_cache: ../pretrained/huggingface-cache
+evaluation_seed: 42

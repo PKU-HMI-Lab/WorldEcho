@@ -1,0 +1,26 @@
+.venv/
+.env*
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+dist/
+runs/
+outputs/
+*.local.yaml
+*.local.env
+# Downloaded assets and private data are not tracked.
+pretrained/
+datasets/
+annotations/
+checkpoints/
+private/
+*.hdf5
+*.parquet
+*.safetensors
+*.mp4
+*.mkv
+*.npz
+*.npy
+third_party/
+environments/scoring/.venv/

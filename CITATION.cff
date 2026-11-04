@@ -1,0 +1,72 @@
+cff-version: 1.2.0
+message: If you use WorldEcho, please cite the paper below.
+title: WorldEcho
+type: software
+repository-code: https://github.com/PKU-HMI-Lab/WorldEcho
+license: MIT
+authors:
+  - family-names: Chen
+    given-names: Sixiang
+  - family-names: Liu
+    given-names: Jiaming
+  - family-names: Wu
+    given-names: Jixian
+  - family-names: Guo
+    given-names: Yichen
+  - family-names: Wang
+    given-names: Tinghao
+  - family-names: Li
+    given-names: QR
+  - family-names: Qian
+    given-names: Siyuan
+  - family-names: Co
+    given-names: Peterson
+  - family-names: Chen
+    given-names: Hao
+  - family-names: Cao
+    given-names: Jiajun
+  - family-names: Li
+    given-names: Zhoujian
+  - family-names: Zhai
+    given-names: Lingfei
+  - family-names: Tang
+    given-names: Jian
+  - family-names: Zhang
+    given-names: Shanghang
+preferred-citation:
+  type: article
+  title: "Do Robotic World Models Really Follow Actions? Diagnosing and Aligning Action-Conditioned Generation for Policy Learning"
+  year: 2026
+  eprint: 2608.24885
+  eprint-type: arXiv
+  url: https://arxiv.org/abs/2608.24885
+  doi: 10.48550/arXiv.2608.24885
+  authors:
+    - family-names: Chen
+      given-names: Sixiang
+    - family-names: Liu
+      given-names: Jiaming
+    - family-names: Wu
+      given-names: Jixian
+    - family-names: Guo
+      given-names: Yichen
+    - family-names: Wang
+      given-names: Tinghao
+    - family-names: Li
+      given-names: QR
+    - family-names: Qian
+      given-names: Siyuan
+    - family-names: Co
+      given-names: Peterson
+    - family-names: Chen
+      given-names: Hao
+    - family-names: Cao
+      given-names: Jiajun
+    - family-names: Li
+      given-names: Zhoujian
+    - family-names: Zhai
+      given-names: Lingfei
+    - family-names: Tang
+      given-names: Jian
+    - family-names: Zhang
+      given-names: Shanghang

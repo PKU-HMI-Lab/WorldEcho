@@ -1,0 +1,13 @@
+include README.md README.zh-CN.md LICENSE THIRD_PARTY.md pyproject.toml uv.lock .python-version
+recursive-include worldecho *.py
+recursive-include configs *.yaml
+recursive-include environments *.toml *.lock *.md .python-version
+recursive-include docs *.md
+recursive-include examples *.py
+global-exclude *.pyc *.pyo
+prune .git
+prune .venv
+prune runs
+prune outputs
+prune third_party
+prune environments/scoring/.venv

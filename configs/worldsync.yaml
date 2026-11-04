@@ -1,0 +1,14 @@
+name: worldsync
+adapter: worldecho.models.worldsync:WorldSync
+device: cuda
+config:
+  checkpoint: pretrained/WorldSync/checkpoints/worldsync-robotwin/final_model/model.safetensors
+  num_steps: 20
+  use_bf16: true
+  width: 320
+  height: 256
+  action_fps: 30
+  input_view_keys: [cam_high, cam_left_wrist, cam_right_wrist]
+  output_view_index: 0
+  action_stats_key: null
+  binary_action_threshold: 0.5
